@@ -10,9 +10,9 @@ checksum = "0f76191d504fe7944029bf5ac1e3ee901b050e7ce3fc946fa2661a9094045287"
 
 [[package]]
 name = "glibc-provider-sources"
-version = "0.1.1"
+version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "da10605d1cab20eb0ab8cf7ebe19b619737618578dc8c74e6c62a57e1a7ec440"
+checksum = "9b4d1df86e7b877bcf4a6b77832466d590dd489aa2ac5a72fec51ad48edec450"
 
 [[package]]
 name = "kernel-abi-tools"
