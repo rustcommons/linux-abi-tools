@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@92e73e19cbfb3981e63ef478a16f95f415e634d3 # 1.99.0
+      - uses: dtolnay/rust-toolchain@c45f46d541e3dc26a86abfd256b18729ac90892f # 1.99.0
       - name: Fetch dependencies and export the glibc ABI lists
         run: |
           cargo fetch --locked
@@ -115,7 +115,7 @@ jobs:
           repository: rustcommons/cargo-libc
           path: cargo-libc
           ref: ${{ inputs.companion_ref || 'ce9a7d51122f143091050d9e53b1222b77e67de1' }}
-      - uses: dtolnay/rust-toolchain@92e73e19cbfb3981e63ef478a16f95f415e634d3 # 1.99.0
+      - uses: dtolnay/rust-toolchain@c45f46d541e3dc26a86abfd256b18729ac90892f # 1.99.0
       - name: Install application tools
         env:
           CLANG_MAJOR: ${{ matrix.clang }}
