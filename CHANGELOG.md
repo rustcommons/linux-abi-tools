@@ -15,6 +15,7 @@ no tag was moved and no crate was republished.
 
 ### Repository
 
+- Re-pin `dtolnay/rust-toolchain` to the current heads of its per-version branches. The maintainer regenerated them, which left the old pins without branch history, and zizmor reported them as impostor commits. The installed toolchain versions are unchanged.
 - Refresh the fuzz workspace lockfile (transitive cc, getrandom and r-efi updates). No product change.
 
 Repository: glibc provider integration disables GitHub Actions cache access for

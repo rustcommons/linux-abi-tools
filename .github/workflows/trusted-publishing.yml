@@ -52,7 +52,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@547f64eaa184fd62768e02b77019e5408713ca53 # 1.90.0
+      - uses: dtolnay/rust-toolchain@532739a547c01aa70c7d8df1c06fd72b37f86102 # 1.90.0
       - name: Decide whether this run may publish
         id: gate
         env:
@@ -81,7 +81,7 @@ jobs:
         with:
           persist-credentials: false
       # The same toolchain publishes the crates.
-      - uses: dtolnay/rust-toolchain@547f64eaa184fd62768e02b77019e5408713ca53 # 1.90.0
+      - uses: dtolnay/rust-toolchain@532739a547c01aa70c7d8df1c06fd72b37f86102 # 1.90.0
       - run: rustc --version
       - name: Release-script controls
         run: |
@@ -307,7 +307,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@547f64eaa184fd62768e02b77019e5408713ca53 # 1.90.0
+      - uses: dtolnay/rust-toolchain@532739a547c01aa70c7d8df1c06fd72b37f86102 # 1.90.0
       - name: Download the attached release files
         run: |
           set -euo pipefail
