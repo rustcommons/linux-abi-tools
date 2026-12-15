@@ -13,6 +13,9 @@ no tag was moved and no crate was republished.
 
 ## [Unreleased]
 
+- Refresh the OSS-Fuzz Rust builder to its 2026-12-15 registry digest, retaining
+  nightly-2025-09-05 and cargo-fuzz 0.13.2. Repository-only fuzzing maintenance.
+
 ### Repository
 
 - Re-pin `dtolnay/rust-toolchain` to the current heads of its per-version branches. The maintainer regenerated them, which left the old pins without branch history, and zizmor reported them as impostor commits. The installed toolchain versions are unchanged.
