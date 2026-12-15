@@ -194,3 +194,14 @@ not the public dashboard's score. Local SAST cannot inspect managed CodeQL runs
 and reports no merged-PR metadata; it is not a live SAST measurement. The hosted
 CodeQL configuration is unchanged, and all new commit/merge messages must keep
 CI enabled. Public scores and the first scheduled batch require post-merge checks.
+
+## Image refresh (2026-12-15)
+
+The OSS-Fuzz Rust builder now pins the current official `latest` manifest,
+`sha256:556a4635245ff76819ef848bb2247bc8e79d4c0310bf78627f8fe4af6d39da37`.
+Its image configuration still selects `nightly-2025-09-05`; the Dockerfile
+retains that toolchain and cargo-fuzz 0.13.2. PR ClusterFuzzLite validates the
+refreshed builder before merge. Digest refresh is manual; Dependabot maintains
+Cargo and Actions, not images. The SLES 12 SP5 pin still matches its current
+official `latest` index. Provider builder pins are historical, snapshot-backed
+source provenance, not Replay compiler tags; they were not refreshed.
