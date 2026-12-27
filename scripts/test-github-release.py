@@ -131,5 +131,27 @@ class ReleaseControls(unittest.TestCase):
             release.release_files(self.dist, '1.2.3')
 
 
+class DraftVisibilityTests(unittest.TestCase):
+    def test_mocked_read_after_write_lag(self):
+        draft = {'draft': True}
+        with patch.object(release, 'snapshot', side_effect=[None, None, draft]) as read, patch.object(release.time, 'sleep') as sleep:
+            self.assertIs(release.created_draft('owner/repo', 'v1.0.0'), draft)
+            self.assertEqual(read.call_count, 3)
+            self.assertEqual([c.args[0] for c in sleep.call_args_list], [1, 2])
+
+    def test_missing_draft_has_bounded_distinct_error(self):
+        with patch.object(release, 'snapshot', return_value=None) as read, patch.object(release.time, 'sleep') as sleep:
+            with self.assertRaisesRegex(ValueError, 'not found after create'):
+                release.created_draft('owner/repo', 'v1.0.0')
+            self.assertEqual(read.call_count, 7)
+            self.assertEqual(sum(c.args[0] for c in sleep.call_args_list), 60)
+
+    def test_found_published_release_fails_immediately(self):
+        with patch.object(release, 'snapshot', return_value={'draft': False}), patch.object(release.time, 'sleep') as sleep:
+            with self.assertRaisesRegex(ValueError, 'not a draft'):
+                release.created_draft('owner/repo', 'v1.0.0')
+            sleep.assert_not_called()
+
+
 if __name__ == '__main__':
     unittest.main()
