@@ -13,6 +13,10 @@ no tag was moved and no crate was republished.
 
 ## [Unreleased]
 
+- Retry visibility of newly created GitHub draft releases for up to 60 seconds;
+  distinguish missing drafts from found non-draft releases, preserving all
+  metadata, asset and immutable published-release checks.
+
 - Refresh the OSS-Fuzz Rust builder to its 2026-12-15 registry digest, retaining
   nightly-2025-09-05 and cargo-fuzz 0.13.2. Repository-only fuzzing maintenance.
 

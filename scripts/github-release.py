@@ -6,6 +6,7 @@ import importlib.util
 import json
 from pathlib import Path
 import subprocess
+import time
 import tempfile
 
 
@@ -71,6 +72,20 @@ def release_files(dist, version):
     return files
 
 
+def created_draft(repo, tag):
+    # GitHub's releases list may lag a successful draft creation. Retry only
+    # absence; API errors, ambiguity and an observed published state fail closed.
+    for delay in (0, 1, 2, 4, 8, 15, 30):
+        if delay:
+            time.sleep(delay)
+        record = snapshot(repo, tag)
+        if record is not None:
+            if not record['draft']:
+                raise ValueError('new release is not a draft')
+            return record
+    raise ValueError('release not found after create (60-second visibility window)')
+
+
 def publish(repo, version, dist, notes):
     tag = 'v' + version
     body = notes.read_text()
@@ -81,9 +96,7 @@ def publish(repo, version, dist, notes):
     if current is None:
         gh('release', 'create', tag, '--repo', repo, '--verify-tag', '--draft',
            '--title', title, '--notes-file', str(notes))
-        current = snapshot(repo, tag)
-        if current is None or not current['draft']:
-            raise ValueError('Draft creation could not be confirmed')
+        current = created_draft(repo, tag)
     check_metadata(current, tag, title, body)
     assets = current['assets']
     if len({a['name'] for a in assets}) != len(assets) or any(a['name'] not in expected for a in assets):

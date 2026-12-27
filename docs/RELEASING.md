@@ -726,3 +726,12 @@ That initial observation is not a publication or validation success.
 Actual-registry consumer adoption, unpatched package installation, native
 Windows/WSL checks and the consumer checker release remain separate consumer
 gates; this producer completion record does not claim them complete.
+
+## Newly created draft visibility
+
+The release helper retries a missing releases-list record after successful draft
+creation with bounded delays (1, 2, 4, 8, 15, 30 seconds). An observed non-draft
+release fails immediately; timeout reports “not found after create” separately.
+API errors and ambiguous tags still fail. Metadata, asset and draft-only mutation
+checks remain mandatory. This retry is confined to confirming a newly created
+draft; a rerun can resume a correct existing draft without replacing assets.
